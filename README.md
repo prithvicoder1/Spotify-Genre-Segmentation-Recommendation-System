@@ -205,7 +205,7 @@ Run the Streamlit dashboard:
 streamlit run streamlit_app.py
 ```
 
-Features:
+Features:-
 - Interactive data exploration
 - Real-time visualizations
 - Genre explorer
