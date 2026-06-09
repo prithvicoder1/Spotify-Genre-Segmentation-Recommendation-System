@@ -183,7 +183,7 @@ recommendations = rec_system.get_hybrid_recommendations("Shape of You", "Ed Shee
 
 ### Flask Application
 
-Run the Flask web interface:
+Run the Flask web interface:-
 
 ```bash
 python flask_app.py
