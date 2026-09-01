@@ -14,7 +14,7 @@ Discover tracks through audio similarity, genre-aware clustering, metadata NLP, 
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Render](https://img.shields.io/badge/Deployed_on-Render-46E3B7?logo=render&logoColor=black)](https://spotify-genre-segmentation.onrender.com/)
-[![CI](https://github.com/prithvicoder1/Spotify-Genre-Segmentation-Recommendation-System/actions/workflows/ci.yml/badge.svg)](https://github.com/prithvicoder1/Spotify-Genre-Segmentation-Recommendation-System/actions/workflows/ci.yml)
+[![CI](https://github.com/prithvicoder1/SoundSpace/actions/workflows/ci.yml/badge.svg)](https://github.com/prithvicoder1/SoundSpace/actions/workflows/ci.yml)
 
 > **Live application:** [spotify-genre-segmentation.onrender.com](https://spotify-genre-segmentation.onrender.com/)
 
@@ -95,8 +95,8 @@ See the executed [training notebook](notebooks/training.ipynb) and machine-reada
 ### Python
 
 ```bash
-git clone https://github.com/prithvicoder1/Spotify-Genre-Segmentation-Recommendation-System.git
-cd Spotify-Genre-Segmentation-Recommendation-System
+git clone https://github.com/prithvicoder1/SoundSpace.git
+cd SoundSpace
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
