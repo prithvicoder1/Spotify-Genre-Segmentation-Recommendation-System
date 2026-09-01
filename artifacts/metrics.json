@@ -1,0 +1,28 @@
+{
+  "dataset_rows": 114000,
+  "clean_rows": 81154,
+  "genres": 114,
+  "selected_clusters": 8,
+  "selected_metrics": {
+    "silhouette": 0.1466,
+    "calinski_harabasz": 1276.33,
+    "davies_bouldin": 1.6441
+  },
+  "cluster_comparison": {
+    "8": {
+      "silhouette": 0.1466,
+      "calinski_harabasz": 1276.33,
+      "davies_bouldin": 1.6441
+    },
+    "12": {
+      "silhouette": 0.1367,
+      "calinski_harabasz": 1038.27,
+      "davies_bouldin": 1.7725
+    },
+    "16": {
+      "silhouette": 0.1337,
+      "calinski_harabasz": 908.18,
+      "davies_bouldin": 1.7547
+    }
+  }
+}

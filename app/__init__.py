@@ -1,0 +1,1 @@
+"""Spotify recommendation web application."""

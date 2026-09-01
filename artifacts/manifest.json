@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "dataset": {
+    "url": "https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset",
+    "sha256": "b202fa49909b2d5cef71a04b1d21243cfeb36414535f2ca9272aa646721177bd"
+  },
+  "python_model_library": "scikit-learn==1.7.1",
+  "features": [
+    "danceability",
+    "energy",
+    "key",
+    "loudness",
+    "mode",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo"
+  ],
+  "files": {
+    "catalog.csv.gz": "919faa78d1f8ec1c711442599bd6a5f76b75d1f2b24cc30009ee77fc7dc53fc7",
+    "features.npy": "72c3414f248b175f4abd18b03483d97e9e9e259a9a433f3ab2f3b4d0d65fcc36",
+    "text_matrix.npz": "a6e6e8bb90e236e22ad3f2363fc3a02a887493a5011b71a0875328b5cfd9167a",
+    "scaler.pkl": "adfe73ea0a2bbea7c7bb35a795fe238e09eae17200980a0b970762a5c0249c1e",
+    "kmeans.pkl": "0051f5b7f3ace6edfa908052cbd3f13778c08ee24813074911eabe53d0d9fe59",
+    "tfidf.pkl": "84ac1af27b9e9d1184bed37f6574dc28475a720acde8911d2f9949c08965a31c",
+    "metrics.json": "79e0f0c99190d25900710a82bfc6290adebf9bf35d6ff36384e479ed734c442f"
+  }
+}

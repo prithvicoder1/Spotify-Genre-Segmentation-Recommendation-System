@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discover music using genre clustering and audio-feature similarity.">
+  <title>SoundSpace · Music Recommender</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/" aria-label="SoundSpace home"><span aria-hidden="true">◉</span> SoundSpace</a><a href="/docs">API docs</a></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MACHINE-LEARNED DISCOVERY</p>
+      <h1>Find your next<br><span>favorite track.</span></h1>
+      <p class="lede">Choose a song, shape the mood, and explore recommendations built from audio character—not listening history.</p>
+    </section>
+    <section class="panel" aria-labelledby="builder-title">
+      <div class="step"><span>01</span><div><h2 id="builder-title">Start with a track</h2><p>Search by song or artist</p></div></div>
+      <div class="search-wrap">
+        <label class="sr-only" for="track-search">Search tracks</label>
+        <input id="track-search" type="search" placeholder="Try “Daft Punk” or “Blinding Lights”" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+        <div id="search-results" class="results" role="listbox" hidden></div>
+      </div>
+      <div id="selected-track" class="selected" hidden></div>
+      <div class="step"><span>02</span><div><h2>Shape the sound</h2><p>Filters are optional</p></div></div>
+      <div class="filters">
+        <label>Genre<select id="genre"><option value="">Any genre</option></select></label>
+        <label>Mood<select id="mood"><option value="any">Any mood</option><option value="positive">Bright & positive</option><option value="balanced">Balanced</option><option value="melancholic">Melancholic</option></select></label>
+        <label>Energy<select id="energy"><option value="any">Any energy</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <label class="check"><input id="explicit" type="checkbox" checked> Allow explicit tracks</label>
+      </div>
+      <button id="discover" disabled><span aria-hidden="true">✦</span> Build my recommendations</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="recommendations" class="recommendations" aria-labelledby="rec-title" hidden><p class="eyebrow">CURATED FOR YOU</p><h2 id="rec-title">Your recommendations</h2><div id="cards" class="cards"></div></section>
+  </main>
+  <footer><span>SoundSpace is an independent ML demo and is not affiliated with Spotify.</span><span>FastAPI · scikit-learn · Kaggle</span></footer>
+</body>
+</html>
