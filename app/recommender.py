@@ -42,6 +42,7 @@ class Recommender:
             "spotify_url": f"https://open.spotify.com/track/{row.track_id}"
             if row.track_id
             else None,
+            "artwork_url": f"/api/tracks/{row.track_id}/artwork" if row.track_id else None,
         }
         return (
             Recommendation(**values, score=score, reasons=reasons)
@@ -67,11 +68,15 @@ class Recommender:
         audio = np.asarray(self.features @ self.features[seed_index]).ravel()
         text = (self.text @ self.text[seed_index].T).toarray().ravel()
         cluster = (self.catalog.cluster.to_numpy() == seed.cluster).astype("float32")
+        same_genre = (
+            self.catalog.track_genre.str.casefold().to_numpy() == str(seed.track_genre).casefold()
+        ).astype("float32")
         popularity = self.catalog.popularity.to_numpy(dtype="float32") / 100
-        scores = 0.67 * audio + 0.18 * text + 0.10 * cluster + 0.05 * popularity
+        scores = 0.55 * audio + 0.18 * text + 0.17 * same_genre + 0.05 * cluster + 0.05 * popularity
         mask = np.ones(len(self.catalog), dtype=bool)
         mask[seed_index] = False
         mask &= self.catalog.track_id.to_numpy() != seed.track_id
+        mask &= self.catalog.artists.str.casefold().to_numpy() != str(seed.artists).casefold()
         if not request.allow_explicit:
             mask &= ~self.catalog.explicit.to_numpy(dtype=bool)
         if request.genre:
@@ -95,7 +100,7 @@ class Recommender:
             return []
         ranked = candidates[np.argsort(scores[candidates])[::-1]]
         selected, genre_counts = [], {}
-        max_per_genre = max(1, round(request.limit * (1 - 0.7 * request.diversity)))
+        max_per_genre = max(2, round(request.limit * (1 - 0.55 * request.diversity)))
         for index in ranked:
             genre = self.catalog.iloc[index].track_genre
             if genre_counts.get(genre, 0) >= max_per_genre:
@@ -108,10 +113,10 @@ class Recommender:
         for index in selected:
             row = self.catalog.iloc[index]
             reasons = ["Similar audio profile"]
-            if row.cluster == seed.cluster:
-                reasons.append("Same listening cluster")
             if row.track_genre == seed.track_genre:
                 reasons.append(f"Shared {row.track_genre} genre")
+            elif row.cluster == seed.cluster:
+                reasons.append("Related listening cluster")
             if row.popularity >= 70:
                 reasons.append("Popular pick")
             results.append(self._track(row, round(float(scores[index]), 4), reasons[:3]))

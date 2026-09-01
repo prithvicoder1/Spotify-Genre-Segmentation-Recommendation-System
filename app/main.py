@@ -6,9 +6,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.artwork import spotify_artwork
 from app.recommender import Recommender
 from app.schemas import Recommendation, RecommendationRequest, Track
 
@@ -26,7 +27,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Spotify Genre Recommender", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Spotify Genre Recommender", version="1.1.0", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -47,7 +48,7 @@ def health(request: Request):
     return {
         "status": "ok",
         "tracks": len(request.app.state.recommender.catalog),
-        "model_version": 1,
+        "model_version": 2,
     }
 
 
@@ -76,6 +77,15 @@ def recommendations(payload: RecommendationRequest, request: Request):
 @app.get("/api/model/metrics")
 def metrics(request: Request):
     return request.app.state.recommender.metrics
+
+
+@app.get("/api/tracks/{track_id}/artwork", include_in_schema=False)
+def artwork(track_id: str):
+    return RedirectResponse(
+        spotify_artwork(track_id) or "/static/artwork-fallback.svg",
+        status_code=307,
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 app.mount("/static", StaticFiles(directory=ROOT / "app" / "static"), name="static")

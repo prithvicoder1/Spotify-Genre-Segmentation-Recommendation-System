@@ -9,6 +9,7 @@ A production-ready machine-learning demo that clusters Spotify tracks and recomm
 - Searches 70k+ deduplicated tracks using TF-IDF over title, artist, album, and genre.
 - Produces deterministic hybrid recommendations from audio similarity, K-Means cluster affinity, text similarity, and a small popularity tie-breaker.
 - Filters by genre, mood, energy, explicit content, and diversity.
+- Displays Spotify album artwork through the official oEmbed endpoint with a local fallback.
 - Exposes typed FastAPI endpoints, interactive `/docs`, health checks, and model metrics.
 
 ## Architecture
@@ -79,6 +80,7 @@ curl -X POST http://localhost:8000/api/recommendations \
 ## Limits
 
 - Recommendations reflect a static, historical dataset rather than current Spotify trends.
+- Album artwork is fetched at display time and is never used for model training.
 - Cluster metrics measure geometric separation, not individual taste or fairness.
 - Popularity is only a 5% tie-breaker to reduce feedback-loop bias.
 - PKL/joblib files must only be loaded from this repository's checksum-verified artifact set.

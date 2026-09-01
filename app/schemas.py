@@ -12,6 +12,7 @@ class Track(BaseModel):
     popularity: int
     explicit: bool
     spotify_url: str | None
+    artwork_url: str | None
 
 
 class RecommendationRequest(BaseModel):
