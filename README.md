@@ -117,7 +117,7 @@ The container runs as a non-root user, binds to Render's `$PORT`, and includes a
 
 ## 📓 Reproduce the training pipeline
 
-The raw Kaggle CSV and credentials are intentionally excluded from Git.
+The versioned training CSV is included at `data/raw/dataset.csv`. To refresh it from Kaggle:
 
 ```bash
 mkdir -p data/raw

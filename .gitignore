@@ -6,8 +6,8 @@ __pycache__/
 .coverage
 htmlcov/
 .env
-data/raw/
+data/raw/*
+!data/raw/dataset.csv
 data/processed/
 artifacts/*.tmp
 .DS_Store
-
